@@ -24,36 +24,25 @@ export function ClickSpark({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const sparksRef = useRef<Spark[]>([])
-  const startTimeRef = useRef<number | null>(null)
+  const frameRef = useRef(0)
 
+  // Viewport sized and fixed: a canvas spanning the whole page (thousands of px tall) and cleared
+  // every frame was the main cause of scroll jank. It also only animates while sparks are alive.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const parent = canvas.parentElement
-    if (!parent) return
 
-    let resizeTimeout: ReturnType<typeof setTimeout>
-
-    const resizeCanvas = () => {
-      const { width, height } = parent.getBoundingClientRect()
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width
-        canvas.height = height
-      }
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.round(window.innerWidth * dpr)
+      canvas.height = Math.round(window.innerHeight * dpr)
+      canvas.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-
-    const handleResize = () => {
-      clearTimeout(resizeTimeout)
-      resizeTimeout = setTimeout(resizeCanvas, 100)
-    }
-
-    const ro = new ResizeObserver(handleResize)
-    ro.observe(parent)
-    resizeCanvas()
-
+    resize()
+    window.addEventListener('resize', resize)
     return () => {
-      ro.disconnect()
-      clearTimeout(resizeTimeout)
+      window.removeEventListener('resize', resize)
+      cancelAnimationFrame(frameRef.current)
     }
   }, [])
 
@@ -73,74 +62,57 @@ export function ClickSpark({
     [easing],
   )
 
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    let animationId: number
-
-    const draw = (timestamp: number) => {
-      if (!startTimeRef.current) startTimeRef.current = timestamp
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
+  const draw = useCallback(
+    (timestamp: number) => {
+      const canvas = canvasRef.current
+      const ctx = canvas?.getContext('2d')
+      if (!canvas || !ctx) return
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
 
       sparksRef.current = sparksRef.current.filter((spark) => {
         const elapsed = timestamp - spark.startTime
         if (elapsed >= duration) return false
 
-        const progress = elapsed / duration
-        const eased = easeFunc(progress)
-
+        const eased = easeFunc(Math.max(0, elapsed) / duration)
         const distance = eased * sparkRadius * extraScale
         const lineLength = sparkSize * (1 - eased)
-
-        const x1 = spark.x + distance * Math.cos(spark.angle)
-        const y1 = spark.y + distance * Math.sin(spark.angle)
-        const x2 = spark.x + (distance + lineLength) * Math.cos(spark.angle)
-        const y2 = spark.y + (distance + lineLength) * Math.sin(spark.angle)
 
         ctx.strokeStyle = sparkColor
         ctx.lineWidth = 2
         ctx.beginPath()
-        ctx.moveTo(x1, y1)
-        ctx.lineTo(x2, y2)
+        ctx.moveTo(spark.x + distance * Math.cos(spark.angle), spark.y + distance * Math.sin(spark.angle))
+        ctx.lineTo(
+          spark.x + (distance + lineLength) * Math.cos(spark.angle),
+          spark.y + (distance + lineLength) * Math.sin(spark.angle),
+        )
         ctx.stroke()
-
         return true
       })
 
-      animationId = requestAnimationFrame(draw)
-    }
-
-    animationId = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(animationId)
-  }, [sparkColor, sparkSize, sparkRadius, sparkCount, duration, easeFunc, extraScale])
+      frameRef.current = sparksRef.current.length ? requestAnimationFrame(draw) : 0
+    },
+    [sparkColor, sparkSize, sparkRadius, duration, easeFunc, extraScale],
+  )
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const rect = canvas.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-
     const now = performance.now()
-    const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
-      x,
-      y,
-      angle: (2 * Math.PI * i) / sparkCount,
-      startTime: now,
-    }))
-
-    sparksRef.current.push(...newSparks)
+    sparksRef.current.push(
+      ...Array.from({ length: sparkCount }, (_, i) => ({
+        x: e.clientX,
+        y: e.clientY,
+        angle: (2 * Math.PI * i) / sparkCount,
+        startTime: now,
+      })),
+    )
+    if (!frameRef.current) frameRef.current = requestAnimationFrame(draw)
   }
 
   return (
     <div style={{ position: 'relative', width: '100%' }} onClick={handleClick}>
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 z-[999] block h-full w-full select-none"
-        style={{ pointerEvents: 'none' }}
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-[999] block h-screen w-screen select-none"
       />
       {children}
     </div>

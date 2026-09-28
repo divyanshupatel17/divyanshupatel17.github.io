@@ -11,7 +11,7 @@
           "title": "Findr - Social Discovery Platform",
           "category": "Products",
           "status": "Active",
-          "shortDesc": "A modern social discovery platform that helps users find meaningful connections and explore social activities.",
+          "shortDesc": "An Android social discovery app that helps people find meaningful connections and plan social activities. Live on Google Play.",
           "longDesc": "Findr is an innovative social discovery platform with an intuitive interface designed to help users discover compatible profiles and coordinate social activities. The platform emphasizes genuine connections and seamless user experience.",
           "techStack": [
             "Kotlin",
@@ -47,7 +47,7 @@
           "title": "ToolHub - Developer Tools & Utilities Collection",
           "category": "Products",
           "status": "Active",
-          "shortDesc": "An open-source collection of developer-friendly tools and utilities designed to streamline common development tasks.",
+          "shortDesc": "An open source suite of fast, simple developer tools and everyday utilities, all in one place.",
           "longDesc": "ToolHub is a comprehensive collection of open-source developer tools and utilities built with a clean, accessible interface. Perfect for developers looking for quick, reliable, and reusable tools to accelerate their workflow.",
           "techStack": [
             "React",
@@ -83,7 +83,7 @@
           "title": "TestLoop - Closed Testing Platform",
           "category": "Products",
           "status": "Active",
-          "shortDesc": "A comprehensive platform for managing closed beta testing and QA cycles with real-time feedback collection.",
+          "shortDesc": "A closed testing platform that connects developers with real testers, tracks test cycles and collects feedback in real time.",
           "longDesc": "TestLoop enables seamless collaboration between developers and testers with an intuitive interface for bug tracking, feedback collection, and test cycle management. Designed to accelerate QA workflows and improve product quality.",
           "techStack": [
             "Flutter",
@@ -120,7 +120,7 @@
           "title": "DotX Widgets Pro - Customizable Widget Library",
           "category": "Products",
           "status": "Active",
-          "shortDesc": "A premium widget collection offering beautiful, customizable components for Android applications.",
+          "shortDesc": "A collection of customizable Material Design 3 home screen widgets for Android.",
           "longDesc": "DotX Widgets Pro provides developers with production-ready, customizable widget components following Material Design 3 standards. Designed to accelerate Android UI development with high-quality, reusable components.",
           "techStack": [
             "Kotlin",
@@ -158,16 +158,17 @@
           "title": "Self-Healing Digital Twin - Monocular 3D Perception for Autonomous Vehicles",
           "category": "Research & Engineering",
           "status": "Active",
-          "shortDesc": "Cutting-edge research on autonomous vehicle perception systems using monocular 3D object detection with adaptive error correction.",
+          "shortDesc": "Restores degraded dashcam feeds (fog, blur, occlusion) and reconstructs 3D scene geometry from a single RGB camera, with no depth sensor.",
           "longDesc": "A comprehensive research project implementing monocular 3D perception systems for autonomous vehicles. Features self-healing mechanisms for error correction and robust localization in dynamic environments.",
           "techStack": [
-            "PyTorch",
-            "TensorFlow",
+            "CLAHE",
+            "YOLOv8",
             "OpenCV",
-            "YOLOv3",
-            "Open3D",
-            "Python",
-            "CUDA"
+            "FastAPI",
+            "React",
+            "Three.js",
+            "WebSockets",
+            "Python"
           ],
           "links": {
             "website": null,
@@ -195,8 +196,8 @@
           "title": "SatRoute - GraphSAGE-Based Approximation of Oracle Contact-Graph Routing",
           "category": "Research & Engineering",
           "status": "Active",
-          "shortDesc": "Advanced satellite network routing optimization using Graph Neural Networks in collaboration with ISRO.",
-          "longDesc": "Implements GraphSAGE-based routing algorithms for inter-satellite communication networks. Developed in collaboration with ISRO to optimize communication efficiency in satellite constellations.",
+          "shortDesc": "A GraphSAGE graph neural network approximating oracle contact graph routing for LEO satellite constellations, built as a Summer Research Trainee at URSC, ISRO.",
+          "longDesc": "Built during a summer research traineeship at URSC, ISRO (MPOG Department). A GraphSAGE model approximates oracle contact graph routing for LEO satellite constellations, reducing latency and handover overhead versus Dijkstra and flow based baselines.",
           "techStack": [
             "PyTorch Geometric",
             "GraphSAGE",
@@ -232,7 +233,7 @@
           "title": "Aadhaar Exclusion Mapping - Data-Driven Mobile Enrollment Strategy",
           "category": "Research & Engineering",
           "status": "Active",
-          "shortDesc": "Geospatial analysis of Aadhaar exclusion zones with data-driven mobile enrollment strategies for underserved communities.",
+          "shortDesc": "Geospatial analysis of Aadhaar exclusion zones with a data driven mobile enrollment strategy. Official entry, UIDAI Data Hackathon 2026.",
           "longDesc": "A comprehensive data analytics project analyzing Aadhaar digital identity exclusion zones and proposing targeted mobile enrollment strategies. Leverages geospatial analysis and demographic data to bridge the digital divide.",
           "techStack": [
             "GeoPandas",
@@ -272,18 +273,15 @@
           "title": "Leukemia Cell Classification - Enhanced EfficientNetV2 vs Traditional CNNs",
           "category": "Research & Engineering",
           "status": "Active",
-          "shortDesc": "Medical AI research comparing EfficientNetV2 with traditional CNN architectures for automated leukemia cell classification.",
+          "shortDesc": "EfficientNetV2 trained on 3,256 labeled blood cell images classifies leukemia subtypes at 98.93% accuracy, outperforming ResNet and VGG baselines.",
           "longDesc": "Comprehensive research project focused on medical image analysis for leukemia cell classification. Compares state-of-the-art EfficientNetV2 with traditional CNN architectures to improve diagnostic accuracy and computational efficiency.",
           "techStack": [
             "TensorFlow",
-            "Keras",
             "EfficientNetV2",
             "ResNet",
             "VGG",
+            "Grad-CAM",
             "OpenCV",
-            "Scikit-image",
-            "NumPy",
-            "Pandas",
             "Scikit-learn"
           ],
           "links": {
@@ -315,7 +313,7 @@
           "title": "India's Consumption Economy 2030 - Home and Household Consumption Analysis",
           "category": "Research & Concepts",
           "status": "Active",
-          "shortDesc": "Comprehensive research analyzing India's household consumption trends projected to 2030. Selected among top 7 papers for final presentation.",
+          "shortDesc": "Forecasting India's household consumption economy to 2030. Ranked Top 7 nationally at Synthesis 2026, N. L. Dalmia Institute.",
           "longDesc": "In-depth research paper analyzing India's home and household consumption patterns with projections through 2030. Selected among the top 7 research papers for final on-campus presentation at a national-level competition.",
           "techStack": [
             "Python",
@@ -357,7 +355,7 @@
           "title": "Distributed Strike-Register Desynchronization (DSRD) - TLS Protocol Enhancement",
           "category": "Research & Concepts",
           "status": "Active",
-          "shortDesc": "Cryptographic research addressing distributed strike-register synchronization in TLS protocols for improved security.",
+          "shortDesc": "Cryptography research on distributed strike register desynchronization in TLS protocols, aimed at better security for distributed systems.",
           "longDesc": "Advanced cryptographic research focusing on distributed strike-register desynchronization mechanisms in TLS protocols. Explores innovative approaches to enhance security and performance in distributed systems with synchronized state management.",
           "techStack": [
             "Python",
@@ -393,7 +391,7 @@
           "title": "SchemaSetu - AI Powered Welfare Access Platform",
           "category": "Research & Concepts",
           "status": "Coming Soon",
-          "shortDesc": "AI-powered platform making government welfare schemes accessible and understandable to citizens using NLP.",
+          "shortDesc": "An NLP driven platform that makes government welfare schemes easy to discover and understand. Built for AWS AI for Bharat.",
           "longDesc": "An innovative AI-powered platform designed to democratize access to government welfare schemes. Uses advanced natural language processing and machine learning to guide users through complex bureaucratic processes seamlessly.",
           "techStack": [
             "React",
@@ -441,16 +439,15 @@
           "title": "VIT Verse - Campus Community Platform",
           "category": "Previously Shipped",
           "status": "Discontinued",
-          "shortDesc": "Campus social network platform that served VIT university community with 7,000+ active users.",
+          "shortDesc": "A campus platform for the VIT community that scaled to 7,000+ active users on an offline first architecture with real time sync.",
           "longDesc": "A comprehensive social networking platform designed for VIT university students. Successfully facilitated campus-wide communication, event discovery, and community engagement before being discontinued.",
           "techStack": [
-            "React",
             "Flutter",
-            "Node.js",
             "Firebase",
-            "Firestore",
-            "WebSockets",
-            "Material Design"
+            "Supabase",
+            "SQLite",
+            "React",
+            "Node.js"
           ],
           "links": {
             "website": null,

@@ -3,7 +3,7 @@ import { SiteNav } from './components/site-nav'
 import { SectionHero } from './components/section-hero'
 import { SectionAbout } from './components/section-about'
 import { SectionProjects } from './components/section-projects'
-import { SectionMilestones } from './components/section-milestones'
+import { SectionJourney } from './components/section-journey'
 import { SectionContact } from './components/section-contact'
 
 export default function App() {
@@ -14,7 +14,7 @@ export default function App() {
         <SectionHero />
         <SectionAbout />
         <SectionProjects />
-        <SectionMilestones />
+        <SectionJourney />
         <SectionContact />
       </main>
     </ClickSpark>

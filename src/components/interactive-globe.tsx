@@ -34,11 +34,17 @@ export function InteractiveGlobe() {
     let lastX = 0
     let idleSince = performance.now()
 
+    // Measured on resize only; reading layout inside onRender forced a reflow every frame.
     const measure = () => Math.max(1, Math.round(mount.getBoundingClientRect().width))
+    let size = measure()
+    const ro = new ResizeObserver(() => {
+      size = measure()
+    })
+    ro.observe(mount)
 
     const globe = createGlobe(canvas, {
-      width: measure() * dpr,
-      height: measure() * dpr,
+      width: size * dpr,
+      height: size * dpr,
       phi: rotation.phi,
       theta: rotation.theta,
       dark: 1,
@@ -64,7 +70,7 @@ export function InteractiveGlobe() {
         rotation.theta = Math.max(-0.7, Math.min(0.7, rotation.theta))
         state.phi = rotation.phi
         state.theta = rotation.theta
-        const w = measure() * dpr
+        const w = size * dpr
         state.width = w
         state.height = w
       },
@@ -104,7 +110,13 @@ export function InteractiveGlobe() {
       canvas.style.opacity = '1'
     })
 
+    // Render only while the globe is on screen.
+    const io = new IntersectionObserver(([entry]) => globe.toggle(entry.isIntersecting))
+    io.observe(mount)
+
     return () => {
+      io.disconnect()
+      ro.disconnect()
       globe.destroy()
       mount.removeEventListener('pointerdown', onPointerDown)
       mount.removeEventListener('pointermove', onPointerMove)

@@ -166,6 +166,11 @@ export function GlassSurface({
       return false
     }
 
+    // The SVG displacement backdrop repaints on every scroll frame; too heavy for touch devices.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return false
+    }
+
     const div = document.createElement('div')
     div.style.backdropFilter = `url(#${filterId})`
 

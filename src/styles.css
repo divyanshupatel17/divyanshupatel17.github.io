@@ -42,6 +42,8 @@
   }
 
   html {
+    /* motion's useScroll measures targets against the page; a static root triggers a dev warning */
+    position: relative;
     scroll-behavior: smooth;
   }
 
@@ -92,8 +94,10 @@
   background-size: 72px 72px;
 }
 
-@utility section-screen {
-  min-height: 100dvh;
+/* Content sized sections: enough top room to clear the fixed nav, no forced viewport height. */
+@utility section-pad {
+  padding-top: clamp(6rem, 11vw, 8.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
 @utility underline-scribble {
@@ -105,5 +109,30 @@
     margin-top: 0.25rem;
     background: var(--red);
     transform: skewX(-18deg);
+  }
+}
+
+/* Pinned collage items: idle breeze sway around the pin (transform only, compositor friendly). */
+@keyframes hang-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--r, 0deg) - var(--a, 1deg)));
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + var(--a, 1deg)));
+  }
+}
+
+@utility hang-sway {
+  transform-origin: var(--pin-x, 50%) 0;
+  transform: rotate(var(--r, 0deg));
+  animation: hang-sway var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+
+  [data-paused] & {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }

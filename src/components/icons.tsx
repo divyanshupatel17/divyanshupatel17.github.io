@@ -9,7 +9,7 @@ export type Social = { name: string; href: string; Icon: ComponentType<{ classNa
 export function useSocials(): Social[] {
   const profile = useProfile()
   const social = profile.social
-  const email = profile.email?.personal
+  const email = profile.email?.professional ?? profile.email?.personal
 
   const socials: Social[] = []
   if (social?.github) socials.push({ name: 'GitHub', href: social.github, Icon: Github })
