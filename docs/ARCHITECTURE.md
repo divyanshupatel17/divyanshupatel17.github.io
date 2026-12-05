@@ -4,136 +4,101 @@ Static portfolio site — React + Vite build, deployed as static output to GitHu
 
 ## Structure
 
-- `src/components/site-nav.tsx` — fixed nav with active-section highlight and a mobile menu,
-  rendered inside `glass-surface.tsx` (glass-refraction pill, ported from React Bits).
-- `src/components/section-*.tsx` — one file per page section: `hero`, `about`, `projects`,
-  `journey`, `contact`. `contact` also renders `site-footer.tsx` as its last child (the
-  footer is part of the contact section's flow, not a separate page-level section).
-- `src/components/ascii-portrait.tsx` — the hero portrait: `asciify-engine/studio` renders
-  `public/portrait-ascii.webp` (from `design/assets/user-image-1.png`) as red accent dots with
-  caustics motion and a pointer trail. `SETTINGS` is the asciify.org editor export with one
-  change, a transparent backdrop. The engine is dynamically imported; cell size scales with the
-  canvas width (about 140 columns). Adaptive quality is off and the cell budget is sized to the
-  grid, so the dots never coarsen at runtime; ambient motion runs at 24fps.
-- `src/components/interactive-globe.tsx` — the drag-to-rotate dot-matrix globe in the contact
-  section (`cobe`), cropped to its top dome and positioned behind the "Get in Touch" heading.
-- `src/components/border-glow.tsx` — cursor-tracked mesh-gradient card border glow (React
-  Bits `BorderGlow`), used on the About info cards.
-- `src/components/target-cursor.tsx` — the spinning/locking custom cursor (React Bits
-  `TargetCursor`, needs `gsap`), scoped to the footer's social links only via a
-  `pointermove`-driven bounds check in `site-footer.tsx` (not global).
-- `src/components/site-footer.tsx` — the footer band (social strip + copyright bar).
-- `src/components/icons.tsx` — `useSocials()`, a hook building the social-links list from
-  `useProfile()` (see Data flow).
-- `src/components/motion-primitives.tsx` — `Reveal`, `RevealWords`, `CountUp`, `Magnet`,
-  `SpotlightCard`, `TiltedCard`. Small `motion/react` (Framer Motion) wrappers reused across
-  sections instead of repeating animation config inline. Note: `SpotlightCard` wraps its
-  children in a `position:relative` div with no intrinsic size — if every child inside it is
-  itself absolutely positioned, that wrapper collapses to zero height (see
-  `docs/ISSUES_AND_LESSONS.md`). Don't use it as an absolute-positioning root; give it at
-  least one normal-flow child, or skip it and build the glow inline.
-- `src/data/profile.json`, `src/data/project.json` — local copies of
-  `divyanshupatel17/divyanshu-profile`'s `profile.json` / `project.json`, kept in sync by hand
-  when that repo changes. `src/data/projects.ts` shapes the raw project JSON into ordered
-  categories for the projects section.
-- `src/hooks/use-profile.ts` — `useProfile()`, fetches the profile JSON from
-  `divyanshupatel17/divyanshu-profile` on `raw.githubusercontent.com` at runtime and falls
-  back to the bundled `src/data/profile.json` copy if that request fails.
-- `src/data/journey.ts` — the Journey timeline entries, sourced from `public/resume.pdf` (only
-  dates the resume states). Update it together with the resume.
-- `src/data/projects.ts` also exports `projectStatus()`, which derives a status badge (On Google
-  Play / Live on web / In progress / Retired / Research paper) from a project's `status` and
-  `links`, used by the Journey section's Ship Log.
-- `src/components/section-projects.tsx` — every category is listed in one scrolling column; the
-  left index is `sticky` and highlights the category whose header has passed 40% of the viewport,
-  with a `useScroll` progress line. On mobile the index becomes a sticky chip bar. Cards are 16:9
-  over the shared `videos/project-preview.mp4` clip (played only while on screen), with tags and
-  tech stack revealed on hover, or on tap via `focus-within`.
-- `src/components/about-collage.tsx` — the About pin board. Each item is a `Hanging` wrapper:
-  a push pin (random colour and spot), an idle CSS sway (`hang-sway` in `styles.css`) and a
-  Web Animations gust that swings it away from the pointer on hover or tap. Positions are in
-  container query units (`cqw`) so the whole board scales as one; it pauses off screen.
-- `src/components/bucket-list.tsx` — the handwritten notebook page, pinned into the board on
-  wide boards and hanging below it on narrow ones. Every size is a multiple of `--u` (1cqw on
-  the board, fixed px when standalone). Visitors tick, untick, add and remove items in place;
-  state lives in `src/hooks/use-bucket-list.ts` and is saved only in that visitor's
-  `localStorage` (`dp-bucket-list-v1`), never shared.
-- `src/components/resume-buttons.tsx` — the View (new tab) + Download pair for `/resume.pdf`,
-  used in the hero and contact section; the nav links to the same file.
-- `src/components/status-badge.tsx` — the project status pill.
-- `src/lib/utils.ts` — `cn()` (clsx + tailwind-merge).
-- `src/assets/` — decorative collage photos (bundled, hashed by Vite).
-- `src/styles.css` — Tailwind v4 entry point and the design tokens (`@theme inline`).
-- `public/` — copied verbatim into `dist/`: `CNAME`, `portrait.jpg`, `portrait-ascii.webp`,
-  `resume.pdf`, `favicon-64.png`. `resume.pdf` is a copy of `design/Divyanshu Resume.pdf`; replace both together.
-  `videos/project-preview.mp4` is the background clip on every project card.
-
-Styling is Tailwind CSS v4 (`@tailwindcss/vite`, no `tailwind.config.*`, tokens declared in
-`styles.css`). Animation is `motion` (Framer Motion). Icons are `lucide-react`. The globe is
-`cobe`. The footer cursor effect is `gsap`.
+- `src/App.tsx` — nav, then five sections in order, then the footer, inside a `MotionConfig`
+  that honours `prefers-reduced-motion`.
+- `src/components/site-nav.tsx` — fixed, solid paper bar: lowercase two colour wordmark,
+  section links with an active state, a Resume button, and a plain mobile menu.
+- `src/components/section-hero.tsx` — name, role line, CTA and resume buttons, social links, the
+  real portrait (`public/portrait.webp`, a 4:5 crop of `design/assets/user-image-1.png`) and a
+  row of four facts.
+- `src/components/section-work.tsx` — two groups, Products and Research. The first project of
+  each group is shown large beside its details; the rest sit in a grid. Every card is built from
+  `project.json` (description, role, year, stack, links).
+- `src/components/project-preview.tsx` — the one preview frame every project uses: a dark
+  screen with an address bar and a 16:10 viewport, or the 3D laptop from `laptop-3d.tsx` when
+  the preview has `device: "laptop"` (Postmochi). Every animation inside is
+  pinned to the page clock with the Web Animations API (`startTime = 0`), so all previews loop
+  in phase on one 12 s cycle (diagrams use 6 s or shorter divisors); they pause off screen and
+  snap back into phase when they return.
+  - `kind: "site"` scrolls a full page capture (`public/previews/*.webp`) through the frame
+    with the `page-scroll` keyframes in `styles.css`. The frame is a size container, so the
+    travel is `-100% + 100cqh`; every page takes the same 12 s.
+  - `kind: "viz"` renders a small looping SVG diagram from `project-viz.tsx` (satellite
+    routing, frame repair, cell classifier, exclusion map, forecast, register sync, scheme
+    search), all drawn in the same palette.
+- `src/components/section-journey.tsx` — the dated timeline from `src/data/journey.ts`,
+  newest first, grouped by year, with a sticky heading on desktop.
+- `src/components/section-about.tsx` — short bio, the skills list (mirrors the resume's
+  Technical Skills) and education.
+- `src/components/section-contact.tsx` — email with copy button, resume buttons, socials.
+- `src/components/site-footer.tsx` — minimal footer: the full name as a large lowercase
+  wordmark in ink and red (`wordmark.tsx`), then copyright and back to top.
+- `src/components/laptop-3d.tsx` — a MacBook style laptop made of CSS 3D planes (no WebGL):
+  a silver deck with a black keyboard, speaker grilles and a trackpad, a front edge with the
+  thumb cut out, and a lid hinged at the bottom with a thin bezel and a camera notch. Lid and
+  body share one footprint. The rims of both (`EdgeBand`) are short strips laid round the
+  rounded outline and folded out of the plane, shaded by the way each faces, so corners curve
+  instead of meeting as a box. The lid has real thickness so it holds up side on, and its back
+  carries Postmochi's official app icon and wordmark (`public/brand/`, from Postmochi's
+  `design/brand/`). Visitors can drag it to spin it left or right (a flick keeps it turning, at
+  most half a turn), use the arrow keys when it has focus, and double click or press Home to
+  snap back to the nearest front facing turn. The camera tilt never changes. Its card sits
+  above the cards after it (`z-10`) so it swings over them, not under. Sizes are in `cqw`
+  so it scales with its column. `useScroll` and a spring drive it: as the card scrolls in, the
+  lid opens from nearly shut and the body turns from 45 degrees to facing front. Reduced motion
+  shows the final, front facing pose.
+- `src/components/click-spark.tsx` — red sparks on every click or tap (React Bits
+  ClickSpark, trimmed): one fixed canvas, drawn only while sparks are alive, off for reduced
+  motion.
+- Postmochi's card shows the NVIDIA Inception badge (`public/brand/`, from Postmochi's
+  `design/brand/`). Its brand rule: write "a member of the NVIDIA Inception program" and show
+  NVIDIA's trademark line wherever the logo appears, which is in the footer.
+- `src/components/resume-buttons.tsx` — View (new tab) + Download pair for `/resume.pdf`.
+- `src/components/icons.tsx` — `useSocials()`, social links from `useProfile()`.
+- `src/components/motion-primitives.tsx` — `Reveal`, a short fade in on scroll.
+- `src/data/project.json` — every project shown, in two arrays (`products`, `research`), with
+  its preview. `src/data/projects.ts` types it. Started as a copy of
+  `divyanshupatel17/divyanshu-profile`'s `project.json` but now carries site only fields
+  (`preview`, `role`, `highlight`).
+- `src/data/journey.ts` — Journey entries, sourced from `public/resume.pdf` and launch dates.
+- `src/hooks/use-profile.ts` — fetches `profile.json` from `divyanshupatel17/divyanshu-profile`
+  at runtime, falling back to the bundled `src/data/profile.json`.
+- `public/` — copied verbatim into `dist/`: `CNAME`, `portrait.webp`, `portrait.jpg` (Open
+  Graph image), `previews/`, `resume.pdf`, icons. `resume.pdf` is a copy of
+  `design/Divyanshu Resume.pdf`; replace both together.
 
 ## Page structure
 
-One page, five sections: hero (`#home`), about (`#about`), projects (`#projects`),
-journey (`#journey`), contact (`#contact`) — the footer renders inside the contact
-section, immediately after its content.
-
-Sections are content sized: each uses the `section-pad` utility (`styles.css`) for vertical
-rhythm instead of a forced `100dvh` height. Only the hero keeps a viewport based minimum, and
-only from `lg` up. Sections that contain `sticky` children use `overflow-clip`, not
-`overflow-hidden` (see `docs/ISSUES_AND_LESSONS.md`).
+One page: hero (`#home`), work (`#work`), journey (`#journey`), about (`#about`), contact
+(`#contact`), then the footer.
 
 ## Design system
 
-Neo-brutalist editorial look: `ink` (near-black) / `paper` (off-white) / `red` (signature
-accent), declared as OKLCH tokens in `styles.css`. Fonts: **Anton** (display), **Barlow**
-(body/sans), **JetBrains Mono** (labels/mono), **Caveat** (handwritten accents) — all loaded
-from Google Fonts in `index.html`.
+Light editorial look: `paper` background, `ink` text with two lighter greys (`ink-2`, `ink-3`),
+hairlines in `line`, and `red` as the only accent, used for meaning (availability, the second
+half of the wordmark, highlights in previews). Preview screens use `screen` (near black).
+Fonts: **Schibsted Grotesk** for all text, **JetBrains Mono** for dates, stacks and URLs, both
+from Google Fonts in `index.html`. No gradients, glass, glows or hover lifts; transitions
+change only colour, 150 ms.
 
-Design reference: `../ref3` (a Lovable-generated export) and
-`design/mockups/complete-all-sections.png`. Content and copy were ported from the site's own
-real profile data (name, projects, socials, resume) rather than the reference's placeholder
-text, except where the mockup specified concrete section content (e.g. the four featured
-project names), which was kept to match the approved design.
+## Updating project previews
 
-## The interactive globe
-
-`interactive-globe.tsx` draws a dot-matrix Earth with `cobe` on a transparent canvas, cropped
-by an `overflow-hidden` parent to just its top dome. Dragging rotates it left/right (`phi`
-only — vertical drag was deliberately removed); it eases back into a slow idle auto-rotation
-after a short idle period.
-
-## Animation
-
-- **Reveal / RevealWords** — scroll-triggered fade-and-lift entrances (`motion/react`
-  `whileInView`), used across every section.
-- **CountUp** — animates stat numbers once they scroll into view.
-- **Magnet** — buttons drift subtly toward the cursor.
-- **BorderGlow** — cursor-tracked mesh-gradient border glow on the About cards.
-- **Hanging** — pinned collage items sway in an idle breeze and swing away on hover or tap.
-- **TargetCursor** — spinning dot + locking corner brackets over the footer's social links.
-- **Interactive globe** — see above.
+Product previews are full page captures of the live sites, cropped to their content and saved
+as 960 px wide WebP (1200 px for the featured one). Findr's site reveals sections on scroll, so
+capture it in a real browser after scrolling to the bottom, and cut out the blank band its
+pinned story section leaves in a static capture. Recapture with headless Chrome (`--headless=new --window-size=1440,3600
+--screenshot`) and keep the same width so every card scrolls at the same speed.
 
 ## Performance rules
 
-- Nothing animates off screen: the globe (`globe.toggle`), the project videos and the collage
-  pause through `IntersectionObserver`; the asciify portrait sleeps on its own when hidden.
-- `ClickSpark` draws on a fixed, viewport sized canvas and only runs `requestAnimationFrame`
-  while sparks are alive.
-- Scroll handlers are batched to one `requestAnimationFrame` and never resample or rebuild
-  anything.
-- The SVG displacement glass on the nav is desktop only (`hover: hover` and `pointer: fine`);
-  touch devices get the blur fallback. Avoid `backdrop-filter` on sticky or scrolling elements.
+- Nothing animates off screen: each preview pauses its animations while hidden.
+- Preview images are lazy loaded; nothing on the page uses video, canvas or WebGL.
+- Scroll handlers are batched to one `requestAnimationFrame`.
 
 ## Data flow
 
-No server-side backend, but the site does one client-side fetch: `useProfile()`
-(`src/hooks/use-profile.ts`) pulls `profile.json` from the `divyanshupatel17/divyanshu-profile`
-repo on `raw.githubusercontent.com` at runtime so social links only need updating in one
-place, falling back to the bundled `src/data/profile.json` copy if that request fails (offline,
-rate-limited, repo unreachable). Project data is not fetched — `src/data/project.json` is a
-local copy of the same source repo's file, updated by hand when it changes, shaped by
-`src/data/projects.ts` into the categories the projects section renders.
+No backend. The only runtime fetch is `useProfile()` for social links and email. Project and
+journey data are bundled.
 
 ## Hosting
 

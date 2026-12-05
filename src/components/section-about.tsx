@@ -1,99 +1,69 @@
-import { Compass, GraduationCap, Hammer, Satellite } from 'lucide-react'
+import { Reveal } from './motion-primitives'
 
-import { AboutCollage } from './about-collage'
-import { BorderGlow } from './border-glow'
-import { CountUp, Reveal } from './motion-primitives'
-
-const cards = [
-  { Icon: GraduationCap, title: 'VIT Chennai', body: 'B.Tech CSE (AI & ML), 2023 to 2027. CGPA 8.73' },
-  { Icon: Satellite, title: 'Research', body: 'GNN satellite routing at URSC, ISRO. Vision and medical AI' },
-  { Icon: Hammer, title: 'Building', body: 'Android apps, web products and developer tools' },
-  { Icon: Compass, title: 'Interests', body: 'Design, photography, travel and new ideas' },
-]
-
-const GLOW_COLORS = ['#ff6a52', '#d8101f', '#7a0710']
-
-const stats = [
-  { value: 12, suffix: '', label: 'Projects' },
-  { value: 4, suffix: '', label: 'Live products' },
-  { value: 7, suffix: 'K+', label: 'Peak users' },
-  { value: 20, suffix: '+', label: 'Hackathons' },
+// Mirrors the Technical Skills block of public/resume.pdf.
+const skills = [
+  { group: 'Languages', items: 'Python, TypeScript, JavaScript, Kotlin, Java, C++, SQL, Dart' },
+  {
+    group: 'AI and ML',
+    items: 'PyTorch, PyTorch Geometric, TensorFlow, Keras, OpenCV, YOLOv8, graph neural networks, CNNs, transfer learning, Gemini, NetworkX, Pandas, NumPy',
+  },
+  {
+    group: 'Web and mobile',
+    items: 'React, Next.js, Node.js, Hono, FastAPI, Vite, Astro, Tailwind CSS, Android, Jetpack Compose, Flutter',
+  },
+  {
+    group: 'Cloud and data',
+    items: 'Cloudflare Workers (D1, R2, Queues), AWS, Firebase, Supabase, PostgreSQL, Docker, GitHub Actions, Vercel, Vitest, Playwright',
+  },
 ]
 
 export function SectionAbout() {
   return (
-    <section
-      id="about"
-      className="section-pad relative overflow-hidden bg-paper text-ink"
-    >
-      <div aria-hidden className="grid-texture-light absolute inset-0 opacity-70" />
+    <section id="about" className="pt-28 md:pt-40">
+      <div className="shell grid gap-12 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16">
+        <Reveal>
+          <h2 className="text-[clamp(2.5rem,5.5vw,4rem)] font-semibold leading-none tracking-[-0.03em]">About</h2>
+        </Reveal>
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-5 md:px-10">
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-12">
-          <div>
-            <Reveal className="label flex items-center gap-3 text-ink/50">
-              <span>Beyond the Code</span>
-            </Reveal>
+        <div>
+          <Reveal className="max-w-2xl space-y-5 text-[1.1rem] leading-relaxed text-ink-2">
+            <p>
+              I&apos;m a final year Computer Science (AI and ML) student at VIT Chennai. Most of my
+              time goes into Postmochi, where I lead engineering: the architecture, a serverless
+              backend on Cloudflare, integrations with eight social networks and the AI features
+              built on Gemini.
+            </p>
+            <p>
+              Before that I spent a summer at URSC, ISRO, training a graph neural network to route
+              data across LEO satellites. I also ship Android apps on my own, and I prefer research
+              that ends in something you can run.
+            </p>
+          </Reveal>
 
-            <h2 className="display mt-4 text-[clamp(2.3rem,5.6vw,4.2rem)]">
-              <Reveal>Curious mind.</Reveal>
-              <Reveal delay={0.08} className="mt-1 md:mt-2">
-                Creative <span className="text-red">builder.</span>
-              </Reveal>
-            </h2>
-
-            <Reveal delay={0.14}>
-              <p className="mt-4 max-w-xl font-mono text-sm leading-relaxed text-ink/70">
-                I&apos;m a Computer Science student at VIT Chennai who likes taking ideas all the way to
-                something people can use. That has meant Android apps on Google Play, open source
-                developer tools, a campus platform that reached 7,000+ students, and graph neural
-                network research for satellite routing at ISRO.
-              </p>
-            </Reveal>
-
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              {cards.map(({ Icon, title, body }, i) => (
-                <Reveal key={title} delay={0.06 * i} className="h-full">
-                  <BorderGlow
-                    className="group h-full"
-                    backgroundColor="#f7f6f1"
-                    borderRadius={6}
-                    glowColor="355 86 46"
-                    glowRadius={22}
-                    glowIntensity={1.15}
-                    edgeSensitivity={35}
-                    coneSpread={28}
-                    colors={GLOW_COLORS}
-                    fillOpacity={0.32}
-                  >
-                    <div className="h-full p-3.5 sm:p-4">
-                      <Icon className="h-5 w-5 text-ink transition-colors group-hover:text-red" />
-                      <h3 className="mt-3 font-display text-sm uppercase tracking-wide sm:mt-4 sm:text-base">{title}</h3>
-                      <p className="mt-1 font-mono text-[0.68rem] leading-relaxed text-ink/60">
-                        {body}
-                      </p>
-                    </div>
-                  </BorderGlow>
-                </Reveal>
+          <Reveal delay={0.05} className="mt-14">
+            <h3 className="text-xl font-semibold tracking-[-0.01em]">Skills</h3>
+            <dl className="mt-4">
+              {skills.map((s) => (
+                <div key={s.group} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6">
+                  <dt className="font-medium">{s.group}</dt>
+                  <dd className="leading-relaxed text-ink-2">{s.items}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
+          </Reveal>
 
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-5 border-t border-ink/10 pt-6 min-[380px]:grid-cols-4 sm:gap-6">
-              {stats.map((s, i) => (
-                <Reveal key={s.label} delay={0.06 * i}>
-                  <div>
-                    <p className="display text-[1.9rem] text-red sm:text-4xl">
-                      <CountUp to={s.value} suffix={s.suffix} />
-                    </p>
-                    <p className="label mt-2 text-[0.58rem] leading-snug tracking-[0.14em] text-ink/55 sm:text-[0.7rem] sm:tracking-[0.22em]">{s.label}</p>
-                  </div>
-                </Reveal>
-              ))}
+          <Reveal delay={0.05} className="mt-14">
+            <h3 className="text-xl font-semibold tracking-[-0.01em]">Education</h3>
+            <div className="mt-4 grid gap-1 border-t border-line py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6">
+              <p className="meta pt-1">Aug 2023 to May 2027</p>
+              <div>
+                <p className="font-medium">Vellore Institute of Technology, Chennai</p>
+                <p className="mt-1 leading-relaxed text-ink-2">
+                  B.Tech in Computer Science and Engineering, specialising in AI and ML. CGPA 8.73
+                  out of 10.
+                </p>
+              </div>
             </div>
-          </div>
-
-          <Reveal y={40}>
-            <AboutCollage />
           </Reveal>
         </div>
       </div>

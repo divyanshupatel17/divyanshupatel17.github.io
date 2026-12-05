@@ -4,6 +4,28 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+### Changed (redesign, 2026-12)
+- Whole site redesigned as a light editorial page: Schibsted Grotesk and JetBrains Mono, paper
+  and ink with one red accent. Removed the ASCII portrait, click sparks, glass nav, border glow
+  cards, swaying collage and bucket list, interactive globe, target cursor, count up stats,
+  magnetic buttons and the giant gradient sign off. Dropped `asciify-engine`, `cobe`, `gsap`
+  and `three`.
+- Every project now has its own looping preview in one shared frame: live site captures that
+  scroll like a screen recording for products, and small animated diagrams for research. The
+  shared placeholder video is gone.
+- Projects regrouped into Products and Research. Added Postmochi (founder and CTO, a member of
+  the NVIDIA Inception program); removed VIT Verse. Stacks and descriptions corrected to the
+  December 2026 resume (Findr and TestLoop on Kotlin and Supabase, DotX is a paid widget app).
+- Journey rewritten newest first with Postmochi's founding and launch, NVIDIA Inception, both
+  Google Play launches and ISRO; the Ship Log card is gone. Users stat is now 15K+.
+- Footer is now minimal: the name as a lowercase two colour wordmark, copyright, back to top.
+- Resume PDF replaced with the December 2026 version.
+- All previews loop in sync on one shared 12 s clock. Findr now shows findr.date. Postmochi
+  sits in a MacBook style 3D laptop (CSS only) that opens and turns to face front on scroll and
+  can be dragged to spin, with the Postmochi logo on its back, with the NVIDIA Inception badge, its eight networks and Dodo
+  Payments. Red click sparks are back. Skip to work link for keyboard users.
+
+
 ### Changed
 - Sections are now content sized (`section-pad`) instead of each filling the viewport.
 - Hero, About and Projects copy and stats rewritten from the current resume (VIT CGPA, URSC ISRO

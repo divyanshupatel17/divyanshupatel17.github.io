@@ -1,496 +1,312 @@
 {
   "portfolio": {
     "owner": "Divyanshu Patel",
-    "lastUpdated": "2026",
-    "totalProjects": 12,
+    "lastUpdated": "2026-12-05",
     "projects": {
       "products": [
         {
+          "id": "postmochi",
+          "name": "Postmochi",
+          "year": "2026",
+          "role": "Founder and CTO",
+          "status": "Live",
+          "shortDesc": "Social publishing for brands. Plan a month of posts, make more with an AI studio, and schedule everything to eight networks from one place. Paid plans run on Dodo Payments.",
+          "highlight": "A member of the NVIDIA Inception program",
+          "techStack": [
+            "TypeScript",
+            "React 19",
+            "Cloudflare Workers",
+            "Hono",
+            "D1",
+            "R2",
+            "Queues",
+            "Gemini",
+            "Dodo Payments"
+          ],
+          "links": {
+            "website": "https://postmochi.com/",
+            "app": "https://app.postmochi.com/"
+          },
+          "preview": {
+            "kind": "site",
+            "src": "/previews/postmochi.webp",
+            "label": "postmochi.com",
+            "device": "laptop"
+          },
+          "badge": {
+            "src": "/brand/nvidia-inception-badge.svg",
+            "alt": "NVIDIA Inception program"
+          },
+          "networks": [
+            "Instagram",
+            "Facebook",
+            "Threads",
+            "TikTok",
+            "YouTube",
+            "LinkedIn",
+            "Pinterest",
+            "Bluesky"
+          ]
+        },
+        {
           "id": "findr",
           "name": "Findr",
-          "title": "Findr - Social Discovery Platform",
-          "category": "Products",
-          "status": "Active",
-          "shortDesc": "An Android social discovery app that helps people find meaningful connections and plan social activities. Live on Google Play.",
-          "longDesc": "Findr is an innovative social discovery platform with an intuitive interface designed to help users discover compatible profiles and coordinate social activities. The platform emphasizes genuine connections and seamless user experience.",
+          "year": "2026",
+          "role": "Android, backend, admin",
+          "status": "Live",
+          "shortDesc": "A dating app where profiles lead with voice notes and short videos, with Play Billing subscriptions and a Next.js admin panel.",
           "techStack": [
             "Kotlin",
-            "Android",
-            "Firebase",
-            "Firestore",
-            "Material Design 3"
+            "Jetpack Compose",
+            "Hilt",
+            "Supabase",
+            "PostgreSQL",
+            "Next.js"
           ],
           "links": {
             "website": "https://findr.date/",
-            "playStore": "https://play.google.com/store/apps/details?id=com.divyanshupatel.findr",
-            "github": null,
-            "paper": null,
-            "presentation": null
+            "playStore": "https://play.google.com/store/apps/details?id=com.divyanshupatel.findr"
           },
-          "metrics": {
-            "users": null,
-            "downloads": null,
-            "rating": null
-          },
-          "competition": null,
-          "featured": true,
-          "tags": [
-            "social",
-            "discovery",
-            "android",
-            "mobile"
-          ]
-        },
-        {
-          "id": "toolhub",
-          "name": "ToolHub",
-          "title": "ToolHub - Developer Tools & Utilities Collection",
-          "category": "Products",
-          "status": "Active",
-          "shortDesc": "An open source suite of fast, simple developer tools and everyday utilities, all in one place.",
-          "longDesc": "ToolHub is a comprehensive collection of open-source developer tools and utilities built with a clean, accessible interface. Perfect for developers looking for quick, reliable, and reusable tools to accelerate their workflow.",
-          "techStack": [
-            "React",
-            "Next.js",
-            "Node.js",
-            "Vercel",
-            "TypeScript"
-          ],
-          "links": {
-            "website": "https://toolhub.divyanshupatel.com/",
-            "github": "https://github.com/divyanshupatel17/tools",
-            "playStore": null,
-            "paper": null,
-            "presentation": null
-          },
-          "metrics": {
-            "users": null,
-            "downloads": null,
-            "stars": null
-          },
-          "competition": null,
-          "featured": true,
-          "tags": [
-            "developer-tools",
-            "open-source",
-            "web",
-            "utilities"
-          ]
-        },
-        {
-          "id": "testloop",
-          "name": "TestLoop",
-          "title": "TestLoop - Closed Testing Platform",
-          "category": "Products",
-          "status": "Active",
-          "shortDesc": "A closed testing platform that connects developers with real testers, tracks test cycles and collects feedback in real time.",
-          "longDesc": "TestLoop enables seamless collaboration between developers and testers with an intuitive interface for bug tracking, feedback collection, and test cycle management. Designed to accelerate QA workflows and improve product quality.",
-          "techStack": [
-            "Flutter",
-            "React",
-            "Firebase",
-            "Cloud Functions",
-            "Firestore"
-          ],
-          "links": {
-            "website": "https://testloop.divyanshupatel.com/",
-            "playStore": "https://play.google.com/store/apps/details?id=com.divyanshupatel.testloop",
-            "github": null,
-            "paper": null,
-            "presentation": null
-          },
-          "metrics": {
-            "users": null,
-            "downloads": null,
-            "rating": null
-          },
-          "competition": null,
-          "featured": true,
-          "tags": [
-            "testing",
-            "qa",
-            "beta",
-            "mobile",
-            "web"
-          ]
+          "preview": {
+            "kind": "site",
+            "src": "/previews/findr.webp",
+            "label": "findr.date"
+          }
         },
         {
           "id": "dotxwidgets",
           "name": "DotX Widgets Pro",
-          "title": "DotX Widgets Pro - Customizable Widget Library",
-          "category": "Products",
-          "status": "Active",
-          "shortDesc": "A collection of customizable Material Design 3 home screen widgets for Android.",
-          "longDesc": "DotX Widgets Pro provides developers with production-ready, customizable widget components following Material Design 3 standards. Designed to accelerate Android UI development with high-quality, reusable components.",
+          "year": "2026",
+          "role": "Solo",
+          "status": "Live",
+          "shortDesc": "A paid Android app of dot matrix home screen widgets: clocks, weather, battery, counters and more.",
           "techStack": [
             "Kotlin",
             "Java",
-            "Android",
-            "Material Design 3",
-            "Gradle"
+            "AppWidgetProvider",
+            "RemoteViews",
+            "Firebase"
           ],
           "links": {
             "website": "https://dotxwidgets.divyanshupatel.com/",
-            "playStore": "https://play.google.com/store/apps/details?id=com.divyanshupatel.dotxwidgets",
-            "github": null,
-            "paper": null,
-            "presentation": null
+            "playStore": "https://play.google.com/store/apps/details?id=com.divyanshupatel.dotxwidgets"
           },
-          "metrics": {
-            "users": null,
-            "downloads": null,
-            "rating": null
-          },
-          "competition": null,
-          "featured": false,
-          "tags": [
-            "android",
-            "widgets",
-            "ui-components",
-            "library"
-          ]
-        }
-      ],
-      "research_engineering": [
+          "preview": {
+            "kind": "site",
+            "src": "/previews/dotx.webp",
+            "label": "dotxwidgets.divyanshupatel.com"
+          }
+        },
         {
-          "id": "digital_twin",
-          "name": "Self-Healing Digital Twin",
-          "title": "Self-Healing Digital Twin - Monocular 3D Perception for Autonomous Vehicles",
-          "category": "Research & Engineering",
-          "status": "Active",
-          "shortDesc": "Restores degraded dashcam feeds (fog, blur, occlusion) and reconstructs 3D scene geometry from a single RGB camera, with no depth sensor.",
-          "longDesc": "A comprehensive research project implementing monocular 3D perception systems for autonomous vehicles. Features self-healing mechanisms for error correction and robust localization in dynamic environments.",
+          "id": "testloop",
+          "name": "TestLoop",
+          "role": "Solo",
+          "status": "Live",
+          "shortDesc": "Closed testing for Android developers. Join a loop, test each other's apps for 14 days and clear the Google Play requirement.",
           "techStack": [
-            "CLAHE",
-            "YOLOv8",
-            "OpenCV",
-            "FastAPI",
-            "React",
-            "Three.js",
-            "WebSockets",
-            "Python"
+            "Kotlin",
+            "Jetpack Compose",
+            "Supabase",
+            "React"
           ],
           "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/digital_twin_project/blob/main/docs/Digital-Twin-Final.pdf",
-            "github": "https://github.com/divyanshupatel17/digital_twin_project",
-            "playStore": null,
-            "presentation": null
+            "website": "https://testloop.divyanshupatel.com/",
+            "playStore": "https://play.google.com/store/apps/details?id=com.divyanshupatel.testloop"
           },
-          "metrics": {
-            "citations": null,
-            "conference": null
-          },
-          "competition": null,
-          "featured": true,
-          "tags": [
-            "computer-vision",
-            "autonomous-vehicles",
-            "deep-learning",
-            "3d-perception"
-          ]
+          "preview": {
+            "kind": "site",
+            "src": "/previews/testloop.webp",
+            "label": "testloop.divyanshupatel.com"
+          }
         },
+        {
+          "id": "toolhub",
+          "name": "ToolHub",
+          "role": "Solo, open source",
+          "status": "Live",
+          "shortDesc": "More than 160 browser based tools for PDFs, images, video and developers, in one fast and simple place.",
+          "techStack": [
+            "Next.js",
+            "TypeScript",
+            "GitHub Actions",
+            "Vercel"
+          ],
+          "links": {
+            "website": "https://toolhub.divyanshupatel.com/",
+            "github": "https://github.com/divyanshupatel17/tools"
+          },
+          "preview": {
+            "kind": "site",
+            "src": "/previews/toolhub.webp",
+            "label": "toolhub.divyanshupatel.com"
+          }
+        }
+      ],
+      "research": [
         {
           "id": "satroute",
           "name": "SatRoute",
-          "title": "SatRoute - GraphSAGE-Based Approximation of Oracle Contact-Graph Routing",
-          "category": "Research & Engineering",
-          "status": "Active",
-          "shortDesc": "A GraphSAGE graph neural network approximating oracle contact graph routing for LEO satellite constellations, built as a Summer Research Trainee at URSC, ISRO.",
-          "longDesc": "Built during a summer research traineeship at URSC, ISRO (MPOG Department). A GraphSAGE model approximates oracle contact graph routing for LEO satellite constellations, reducing latency and handover overhead versus Dijkstra and flow based baselines.",
+          "year": "2026",
+          "role": "Summer Research Trainee, URSC ISRO",
+          "status": "Research",
+          "shortDesc": "A GraphSAGE network trained on an optimal contact graph router for LEO satellites. With beam search it reaches 99% route success at near optimal delivery time.",
           "techStack": [
             "PyTorch Geometric",
             "GraphSAGE",
             "NetworkX",
-            "OSMNX",
-            "NumPy",
-            "Pandas",
-            "Python"
+            "Python",
+            "Node.js"
           ],
           "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/satroute/blob/main/docs/SatRoute_Technical_Note_Complete.pdf",
             "github": "https://github.com/divyanshupatel17/satroute",
-            "playStore": null,
-            "presentation": null
+            "paper": "https://github.com/divyanshupatel17/satroute/blob/main/docs/SatRoute_Technical_Note_Complete.pdf"
           },
-          "metrics": {
-            "citations": null,
-            "conference": "ISRO"
+          "preview": {
+            "kind": "viz",
+            "viz": "satroute",
+            "label": "satroute / contact graph"
+          }
+        },
+        {
+          "id": "digital_twin",
+          "name": "Self Healing Digital Twin",
+          "role": "Capstone, team of 3",
+          "status": "Research",
+          "shortDesc": "Detects degraded dashcam frames (fog, glare, occlusion) and rebuilds the lost view from a live 3D twin of a single camera.",
+          "techStack": [
+            "PyTorch",
+            "YOLOv8",
+            "OpenCV",
+            "Gaussian Splatting",
+            "FastAPI",
+            "React"
+          ],
+          "links": {
+            "github": "https://github.com/divyanshupatel17/digital_twin_project",
+            "paper": "https://github.com/divyanshupatel17/digital_twin_project/blob/main/docs/Digital-Twin-Final.pdf"
           },
-          "competition": null,
-          "featured": true,
-          "tags": [
-            "graph-neural-networks",
-            "satellite-networks",
-            "routing-optimization",
-            "isro"
-          ]
+          "preview": {
+            "kind": "viz",
+            "viz": "twin",
+            "label": "digital twin / frame repair"
+          }
+        },
+        {
+          "id": "leukemia_classification",
+          "name": "Leukemia Cell Classification",
+          "role": "Research paper",
+          "status": "Research",
+          "shortDesc": "EfficientNetV2 fine tuned on 3,256 blood cell images reaches 98.93% accuracy, ahead of ResNet and VGG, with Grad CAM heatmaps.",
+          "techStack": [
+            "TensorFlow",
+            "Keras",
+            "EfficientNetV2",
+            "Grad CAM"
+          ],
+          "links": {
+            "github": "https://github.com/divyanshupatel17/Leukemia-Diagnosis-EfficientNetV2-vs-CNNs",
+            "paper": "https://github.com/divyanshupatel17/Leukemia-Diagnosis-EfficientNetV2-vs-CNNs/blob/main/docs/assets/Enhanced_EfficientNetV2S_MultiClass_Leukemia_Comparison_DIVYANSHU_PATEL.pdf"
+          },
+          "preview": {
+            "kind": "viz",
+            "viz": "cells",
+            "label": "classifier / 4 classes"
+          }
         },
         {
           "id": "aadhaar_exclusion",
           "name": "Aadhaar Exclusion Mapping",
-          "title": "Aadhaar Exclusion Mapping - Data-Driven Mobile Enrollment Strategy",
-          "category": "Research & Engineering",
-          "status": "Active",
-          "shortDesc": "Geospatial analysis of Aadhaar exclusion zones with a data driven mobile enrollment strategy. Official entry, UIDAI Data Hackathon 2026.",
-          "longDesc": "A comprehensive data analytics project analyzing Aadhaar digital identity exclusion zones and proposing targeted mobile enrollment strategies. Leverages geospatial analysis and demographic data to bridge the digital divide.",
+          "year": "2026",
+          "role": "UIDAI Data Hackathon",
+          "status": "Research",
+          "shortDesc": "Maps where people fall outside digital identity using demographic and geospatial data, then plans mobile enrollment routes.",
           "techStack": [
-            "GeoPandas",
-            "Folium",
             "Python",
             "Pandas",
-            "NumPy",
-            "Matplotlib",
-            "Plotly",
+            "GeoPandas",
             "PostGIS",
-            "Google Maps API"
+            "Folium"
           ],
           "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/aadhaar-exclusion-mapping/blob/main/Divyanshu_Patel_Aadhaar_Exclusion_UIDAI_Data_Hackathon_2026_with_codefiles.pdf",
             "github": "https://github.com/divyanshupatel17/aadhaar-exclusion-mapping",
-            "playStore": null,
-            "presentation": null
+            "paper": "https://github.com/divyanshupatel17/aadhaar-exclusion-mapping/blob/main/Divyanshu_Patel_Aadhaar_Exclusion_UIDAI_Data_Hackathon_2026_with_codefiles.pdf"
           },
-          "metrics": {
-            "citations": null,
-            "conference": null
-          },
-          "competition": "UIDAI Data Hackathon 2026",
-          "featured": true,
-          "tags": [
-            "geospatial-analysis",
-            "data-analytics",
-            "uidai",
-            "hackathon",
-            "digital-identity"
-          ]
+          "preview": {
+            "kind": "viz",
+            "viz": "map",
+            "label": "exclusion zones / districts"
+          }
         },
-        {
-          "id": "leukemia_classification",
-          "name": "Leukemia Cell Classification with EfficientNetV2",
-          "title": "Leukemia Cell Classification - Enhanced EfficientNetV2 vs Traditional CNNs",
-          "category": "Research & Engineering",
-          "status": "Active",
-          "shortDesc": "EfficientNetV2 trained on 3,256 labeled blood cell images classifies leukemia subtypes at 98.93% accuracy, outperforming ResNet and VGG baselines.",
-          "longDesc": "Comprehensive research project focused on medical image analysis for leukemia cell classification. Compares state-of-the-art EfficientNetV2 with traditional CNN architectures to improve diagnostic accuracy and computational efficiency.",
-          "techStack": [
-            "TensorFlow",
-            "EfficientNetV2",
-            "ResNet",
-            "VGG",
-            "Grad-CAM",
-            "OpenCV",
-            "Scikit-learn"
-          ],
-          "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/Leukemia-Diagnosis-EfficientNetV2-vs-CNNs/blob/main/docs/assets/Enhanced_EfficientNetV2S_MultiClass_Leukemia_Comparison_DIVYANSHU_PATEL.pdf",
-            "github": "https://github.com/divyanshupatel17/Leukemia-Diagnosis-EfficientNetV2-vs-CNNs",
-            "playStore": null,
-            "presentation": null
-          },
-          "metrics": {
-            "citations": null,
-            "accuracy": null
-          },
-          "competition": null,
-          "featured": false,
-          "tags": [
-            "medical-ai",
-            "deep-learning",
-            "computer-vision",
-            "healthcare",
-            "classification"
-          ]
-        }
-      ],
-      "research_concepts": [
         {
           "id": "consumption_economy",
           "name": "India's Consumption Economy 2030",
-          "title": "India's Consumption Economy 2030 - Home and Household Consumption Analysis",
-          "category": "Research & Concepts",
-          "status": "Active",
-          "shortDesc": "Forecasting India's household consumption economy to 2030. Ranked Top 7 nationally at Synthesis 2026, N. L. Dalmia Institute.",
-          "longDesc": "In-depth research paper analyzing India's home and household consumption patterns with projections through 2030. Selected among the top 7 research papers for final on-campus presentation at a national-level competition.",
+          "year": "2026",
+          "role": "Top 7 nationally, Synthesis",
+          "status": "Research",
+          "shortDesc": "Forecasts India's home and household consumption to 2030 with ARIMA and Prophet. Top 7 nationally at N. L. Dalmia Institute.",
           "techStack": [
             "Python",
-            "Pandas",
-            "NumPy",
-            "Tableau",
-            "Matplotlib",
-            "Seaborn",
-            "SciPy",
-            "Statsmodels",
             "Prophet",
             "ARIMA",
-            "LaTeX"
+            "Statsmodels",
+            "Tableau"
           ],
           "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/India-Consumption-Economy-2030-Research-Synthesis/blob/main/docs/Divyanshu_Patel_Team_Indias_Home_and_Household_Consumption_by_2030_SYNTHESIS2026.pdf",
             "github": "https://github.com/divyanshupatel17/India-Consumption-Economy-2030-Research-Synthesis",
-            "playStore": null,
-            "presentation": null
+            "paper": "https://github.com/divyanshupatel17/India-Consumption-Economy-2030-Research-Synthesis/blob/main/docs/Divyanshu_Patel_Team_Indias_Home_and_Household_Consumption_by_2030_SYNTHESIS2026.pdf"
           },
-          "metrics": {
-            "citations": null,
-            "ranking": "Top 7"
-          },
-          "competition": "Synthesis 2026, N. L. Dalmia Institute of Management Studies & Research",
-          "featured": true,
-          "tags": [
-            "economics",
-            "research",
-            "india",
-            "consumer-behavior",
-            "forecasting"
-          ]
+          "preview": {
+            "kind": "viz",
+            "viz": "forecast",
+            "label": "forecast / 2015 to 2030"
+          }
         },
         {
           "id": "dsrd",
-          "name": "Distributed Strike-Register Sync",
-          "title": "Distributed Strike-Register Desynchronization (DSRD) - TLS Protocol Enhancement",
-          "category": "Research & Concepts",
-          "status": "Active",
-          "shortDesc": "Cryptography research on distributed strike register desynchronization in TLS protocols, aimed at better security for distributed systems.",
-          "longDesc": "Advanced cryptographic research focusing on distributed strike-register desynchronization mechanisms in TLS protocols. Explores innovative approaches to enhance security and performance in distributed systems with synchronized state management.",
+          "name": "Strike Register Desync",
+          "role": "Security research",
+          "status": "Research",
+          "shortDesc": "How strike registers that block TLS replay attacks drift apart across distributed servers, and what it costs to keep them in sync.",
           "techStack": [
             "Python",
             "C",
             "OpenSSL",
-            "Python Cryptography",
-            "TLS",
-            "Network Security"
+            "TLS"
           ],
           "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/dsrd-tls/blob/main/Distributed%20Strike-Register%20Desynchronization%20FINAL.pdf",
             "github": "https://github.com/divyanshupatel17/dsrd-tls",
-            "playStore": null,
-            "presentation": null
+            "paper": "https://github.com/divyanshupatel17/dsrd-tls/blob/main/Distributed%20Strike-Register%20Desynchronization%20FINAL.pdf"
           },
-          "metrics": {
-            "citations": null,
-            "conference": null
-          },
-          "competition": null,
-          "featured": false,
-          "tags": [
-            "cryptography",
-            "security",
-            "distributed-systems",
-            "tls"
-          ]
+          "preview": {
+            "kind": "viz",
+            "viz": "sync",
+            "label": "tls / replay registers"
+          }
         },
         {
           "id": "schemasetu",
           "name": "SchemaSetu",
-          "title": "SchemaSetu - AI Powered Welfare Access Platform",
-          "category": "Research & Concepts",
-          "status": "Coming Soon",
-          "shortDesc": "An NLP driven platform that makes government welfare schemes easy to discover and understand. Built for AWS AI for Bharat.",
-          "longDesc": "An innovative AI-powered platform designed to democratize access to government welfare schemes. Uses advanced natural language processing and machine learning to guide users through complex bureaucratic processes seamlessly.",
+          "role": "AWS AI for Bharat",
+          "status": "Prototype",
+          "shortDesc": "Ask in plain language and get the government welfare schemes you qualify for, explained simply.",
           "techStack": [
-            "React",
             "Next.js",
-            "Node.js",
-            "Express",
-            "TensorFlow",
-            "HuggingFace Transformers",
             "BERT",
             "spaCy",
-            "MongoDB",
-            "PostgreSQL",
             "AWS SageMaker",
-            "AWS Lambda",
-            "Docker",
-            "Kubernetes"
+            "AWS Lambda"
           ],
           "links": {
-            "website": null,
-            "paper": "https://github.com/divyanshupatel17/schemasetu-aws-ai-bharat/blob/main/docs/SchemaSetu_AIforBharat_Presentation.pdf",
             "github": "https://github.com/divyanshupatel17/schemasetu-aws-ai-bharat",
-            "playStore": null,
-            "presentation": null
+            "paper": "https://github.com/divyanshupatel17/schemasetu-aws-ai-bharat/blob/main/docs/SchemaSetu_AIforBharat_Presentation.pdf"
           },
-          "metrics": {
-            "users": null,
-            "deployments": null
-          },
-          "competition": "AWS AI for Bharat",
-          "featured": true,
-          "tags": [
-            "ai",
-            "nlp",
-            "government",
-            "welfare",
-            "accessibility",
-            "aws"
-          ]
-        }
-      ],
-      "previously_shipped": [
-        {
-          "id": "vit_verse",
-          "name": "VIT Verse",
-          "title": "VIT Verse - Campus Community Platform",
-          "category": "Previously Shipped",
-          "status": "Discontinued",
-          "shortDesc": "A campus platform for the VIT community that scaled to 7,000+ active users on an offline first architecture with real time sync.",
-          "longDesc": "A comprehensive social networking platform designed for VIT university students. Successfully facilitated campus-wide communication, event discovery, and community engagement before being discontinued.",
-          "techStack": [
-            "Flutter",
-            "Firebase",
-            "Supabase",
-            "SQLite",
-            "React",
-            "Node.js"
-          ],
-          "links": {
-            "website": null,
-            "playStore": null,
-            "github": null,
-            "paper": null,
-            "presentation": null
-          },
-          "metrics": {
-            "users": 7000,
-            "peakUsers": 7000,
-            "downloads": null
-          },
-          "competition": null,
-          "featured": false,
-          "tags": [
-            "social-network",
-            "campus",
-            "community",
-            "discontinued"
-          ]
+          "preview": {
+            "kind": "viz",
+            "viz": "search",
+            "label": "schemes / plain language"
+          }
         }
       ]
-    },
-    "summary": {
-      "totalByCategory": {
-        "products": 4,
-        "research_engineering": 4,
-        "research_concepts": 3,
-        "previously_shipped": 1
-      },
-      "totalProjects": 12,
-      "featuredProjects": 7,
-      "activeProjects": 11,
-      "comingSoonProjects": 1,
-      "discontinuedProjects": 1
-    },
-    "socialLinks": {
-      "github": "https://github.com/divyanshupatel17",
-      "portfolio": "https://divyanshupatel.com/",
-      "email": null,
-      "linkedin": null,
-      "twitter": null
     }
   }
 }

@@ -1,117 +1,105 @@
-import { ArrowRight } from 'lucide-react'
-
-import { AsciiPortrait } from './ascii-portrait'
 import { useSocials } from './icons'
-import { Magnet, Reveal, RevealWords } from './motion-primitives'
+import { Reveal } from './motion-primitives'
 import { ResumeButtons } from './resume-buttons'
 
-const now = [
-  { label: 'Studying', value: 'B.Tech CSE (AI & ML), VIT Chennai' },
-  { label: 'Recently', value: 'Research Trainee, URSC ISRO' },
-  { label: 'Shipping', value: 'Findr, ToolHub, TestLoop, DotX' },
+const facts = [
+  { value: '15K+', label: 'people using my apps' },
+  { value: '5', label: 'products live in production' },
+  { value: 'NVIDIA', label: 'Inception program member, via Postmochi' },
+  { value: '20+', label: 'hackathons entered' },
 ]
 
 export function SectionHero() {
   const socials = useSocials()
 
   return (
-    <section
-      id="home"
-      className="relative z-10 flex flex-col bg-ink pt-24 md:pt-28 lg:min-h-[min(100svh,960px)]"
-    >
-      <div aria-hidden className="grid-texture absolute inset-0 opacity-60" />
-
-      <div className="relative mx-auto grid w-full max-w-[1400px] flex-1 items-stretch gap-6 px-5 md:px-10 lg:grid-cols-[1fr_1fr] lg:gap-4">
-        <div className="flex flex-col justify-center py-4 lg:py-10">
-          <Reveal className="label inline-flex items-center gap-2.5 text-muted-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
-            </span>
-            Open to opportunities
-          </Reveal>
-
-          <h1 className="display mt-5 text-[clamp(3rem,9vw,6.4rem)] leading-[1.02]">
-            <span className="block">
-              <RevealWords text="I'm" />
-            </span>
-            <span className="block text-red">
-              <RevealWords text="Divyanshu" />
-            </span>
-            <span className="block">
-              <RevealWords text="Patel" />
-            </span>
-          </h1>
-
-          <Reveal delay={0.15} className="label mt-5 leading-relaxed text-paper">
-            AI &amp; ML <span className="text-red">·</span> Full Stack{' '}
-            <span className="text-red">·</span> Android
-          </Reveal>
-
-          <Reveal delay={0.22}>
-            <p className="mt-4 max-w-lg font-mono text-sm leading-relaxed text-muted-foreground">
-              Computer Science undergraduate building production software across graph neural
-              networks, computer vision and full stack engineering. Four live products and GNN
-              research at ISRO so far.
+    <section id="home" className="pt-28 md:pt-36">
+      <div className="shell">
+        <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_380px]">
+          <Reveal>
+            <p className="flex items-center gap-2 text-[0.95rem] text-ink-3">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-red" />
+              Looking for software engineering and ML roles
             </p>
+
+            <h1 className="mt-6 text-[clamp(3rem,8.6vw,6.75rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+              Divyanshu Patel
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-[clamp(1.25rem,2.2vw,1.6rem)] leading-snug tracking-[-0.01em] text-ink-2">
+              Founder and CTO of{' '}
+              <a href="https://postmochi.com/" target="_blank" rel="noreferrer" className="text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-red">
+                Postmochi
+              </a>
+              . Computer Science student at VIT Chennai, previously a research trainee at ISRO.
+            </p>
+
+            <p className="mt-5 max-w-xl leading-relaxed text-ink-3">
+              I take products from idea to production: Android apps on Google Play, a serverless AI
+              SaaS, and research in graph neural networks and computer vision.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="rounded-full bg-ink px-6 py-3 text-[0.95rem] font-medium text-paper transition-colors duration-150 hover:bg-red"
+              >
+                See my work
+              </a>
+              <ResumeButtons />
+            </div>
+
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
+              {socials.map(({ name, href }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target={href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel="noreferrer"
+                    className="link-arrow text-ink-2"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
-          <Reveal delay={0.3} className="mt-7 flex flex-wrap items-center gap-3">
-            <Magnet strength={8}>
-              <a
-                href="#projects"
-                className="label group inline-flex items-center gap-2 rounded-full bg-red px-6 py-3.5 text-primary-foreground transition-colors hover:bg-red-deep sm:px-7"
-              >
-                View My Work
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
-            </Magnet>
-            <ResumeButtons tone="dark" />
-          </Reveal>
-
-          <Reveal delay={0.38} className="mt-7 flex flex-wrap items-center gap-3">
-            {socials.map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target={href.startsWith('mailto:') ? undefined : '_blank'}
-                rel="noreferrer"
-                aria-label={name}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border text-paper transition-colors hover:border-red hover:bg-red"
-              >
-                <Icon className="h-[18px] w-[18px]" />
-              </a>
-            ))}
+          <Reveal delay={0.1} className="mx-auto w-full max-w-[340px] lg:mx-0 lg:max-w-none">
+            <figure>
+              <img
+                src="/portrait.webp"
+                alt="Divyanshu Patel"
+                width={720}
+                height={900}
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+              />
+              <figcaption className="meta mt-3 flex justify-between">
+                <span>Chennai, India</span>
+                <span>B.Tech CSE, AI and ML, 2027</span>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
 
-        <div className="relative -mx-5 aspect-[3/2] sm:mx-auto sm:w-full sm:max-w-[560px] lg:mx-0 lg:max-w-none lg:aspect-auto lg:min-h-[520px]">
-          {/* Same 3:2 frame as the source image, anchored to the bottom of the column */}
-          <Reveal y={40} delay={0.1} className="absolute inset-x-0 bottom-0 lg:-right-10 lg:left-auto lg:w-[112%]">
-            <AsciiPortrait src="/portrait-ascii.webp" alt="Divyanshu Patel" className="aspect-[3/2] w-full" />
-          </Reveal>
-
-          <div className="hand pointer-events-none absolute right-2 top-8 hidden text-2xl leading-tight text-paper lg:block">
-            Keep
-            <br />
-            Exploring.
-            <span className="mt-1 block h-0.5 w-16 -skew-x-12 bg-red" />
-          </div>
-        </div>
-      </div>
-
-      <div className="relative border-t border-border bg-ink/90">
-        <dl className="mx-auto grid max-w-[1400px] px-5 sm:grid-cols-3 md:px-10">
-          {now.map((item) => (
+        <div className="mt-16 grid grid-cols-2 border-t border-line md:mt-20 lg:grid-cols-4">
+          {facts.map((f, i) => (
             <div
-              key={item.label}
-              className="flex items-baseline gap-3 border-border py-3.5 sm:flex-col sm:gap-1 sm:py-5 sm:pl-5 sm:first:pl-0 [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l"
+              key={f.label}
+              className={
+                'border-line py-6 pr-4 ' +
+                (i % 2 === 1 ? 'border-l pl-5 ' : '') +
+                (i >= 2 ? 'border-t lg:border-t-0 ' : '') +
+                (i === 2 ? 'lg:border-l lg:pl-5' : '')
+              }
             >
-              <dt className="label w-24 shrink-0 text-red sm:w-auto">{item.label}</dt>
-              <dd className="font-mono text-xs leading-snug text-paper/85">{item.value}</dd>
+              <p className="text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-none tracking-[-0.02em]">
+                {f.value}
+              </p>
+              <p className="mt-2 text-[0.9rem] leading-snug text-ink-3">{f.label}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   )

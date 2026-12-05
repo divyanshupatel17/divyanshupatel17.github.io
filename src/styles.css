@@ -1,138 +1,225 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
- * Design system: neo-brutalist editorial portfolio.
- * ink (near-black) / paper (off-white) / red (signature).
+ * Light editorial system: paper background, ink text, one red accent for meaning.
+ * Schibsted Grotesk for everything readable, JetBrains Mono for dates, stacks and URLs.
  */
 
 @theme inline {
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
   --color-paper: var(--paper);
-  --color-paper-dim: var(--paper-dim);
+  --color-paper-2: var(--paper-2);
+  --color-line: var(--line);
   --color-red: var(--red);
-  --color-red-deep: var(--red-deep);
-  --color-border: var(--border);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary-foreground: var(--primary-foreground);
-  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --color-screen: var(--screen);
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-hand: "Caveat", cursive;
-  --font-sans: "Barlow", system-ui, sans-serif;
 }
 
 :root {
-  color-scheme: dark;
-  --ink: oklch(0.14 0.004 285);
-  --ink-soft: oklch(0.2 0.005 285);
-  --paper: oklch(0.972 0.006 90);
-  --paper-dim: oklch(0.93 0.006 90);
-  --red: oklch(0.56 0.222 26.5);
-  --red-deep: oklch(0.45 0.19 26.5);
-  --border: oklch(1 0 0 / 12%);
-  --muted-foreground: oklch(0.68 0.005 285);
-  --primary-foreground: oklch(0.98 0 0);
+  color-scheme: light;
+  --paper: #f6f5f1;
+  --paper-2: #eceae4;
+  --ink: #141414;
+  --ink-2: #4a4a47;
+  --ink-3: #6f6e6a;
+  --line: #dcdad3;
+  --red: #d7261e;
+  --screen: #161616;
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
   html {
     /* motion's useScroll measures targets against the page; a static root triggers a dev warning */
     position: relative;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--red);
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
   }
 }
 
-@utility display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+@utility shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-@utility label {
+@utility meta {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-3);
 }
 
-@utility hand {
-  font-family: var(--font-hand);
-  font-weight: 600;
-}
+@utility link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration-line: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
 
-@utility grid-texture {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-@utility grid-texture-light {
-  background-image:
-    linear-gradient(to right, oklch(0 0 0 / 5%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0 0 0 / 5%) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-/* Content sized sections: enough top room to clear the fixed nav, no forced viewport height. */
-@utility section-pad {
-  padding-top: clamp(6rem, 11vw, 8.5rem);
-  padding-bottom: clamp(4rem, 8vw, 6.5rem);
-}
-
-@utility underline-scribble {
-  &::after {
-    content: "";
-    display: block;
-    height: 2px;
-    width: 62%;
-    margin-top: 0.25rem;
-    background: var(--red);
-    transform: skewX(-18deg);
+  &:hover {
+    color: var(--red);
+    text-decoration-color: currentColor;
   }
 }
 
-/* Pinned collage items: idle breeze sway around the pin (transform only, compositor friendly). */
-@keyframes hang-sway {
+/*
+ * Project previews. A site preview scrolls a full page capture through the frame like a screen
+ * recording: hold at the top, scroll down, hold, scroll back. The frame is a size container so
+ * the travel distance is "image height minus frame height" in pure CSS. project-preview.tsx
+ * pins every loop to the page clock so all previews stay in phase.
+ */
+@keyframes page-scroll {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  48%,
+  60% {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+  96%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Every preview shares this 12 s cycle; the diagrams use 6 s or shorter divisors of it. */
+@utility page-scroll {
+  animation: page-scroll 12s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/* Research previews: small looping diagrams drawn in SVG. */
+@keyframes draw {
+  0% {
+    stroke-dashoffset: var(--len, 400);
+  }
+  45%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: calc(var(--len, 400) * -1);
+  }
+}
+
+@keyframes appear {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  20%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes fade-cycle {
   0%,
   100% {
-    transform: rotate(calc(var(--r, 0deg) - var(--a, 1deg)));
+    opacity: 0.15;
   }
   50% {
-    transform: rotate(calc(var(--r, 0deg) + var(--a, 1deg)));
+    opacity: 1;
   }
 }
 
-@utility hang-sway {
-  transform-origin: var(--pin-x, 50%) 0;
-  transform: rotate(var(--r, 0deg));
-  animation: hang-sway var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+@keyframes sweep {
+  0% {
+    transform: translateX(var(--from, -10%));
+  }
+  100% {
+    transform: translateX(var(--to, 110%));
+  }
+}
 
-  [data-paused] & {
-    animation-play-state: paused;
+@keyframes grow-x {
+  0%,
+  15% {
+    transform: scaleX(0.05);
+  }
+  50%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.05);
+  }
+}
+
+/* A cover that shrinks off typed text, revealing it letter by letter. */
+@keyframes type-off {
+  0%,
+  8% {
+    transform: scaleX(1);
+  }
+  40%,
+  92% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
+  [data-preview] *,
+  [data-preview] {
+    animation: none !important;
   }
 }

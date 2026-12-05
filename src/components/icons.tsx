@@ -15,7 +15,7 @@ export function useSocials(): Social[] {
   if (social?.github) socials.push({ name: 'GitHub', href: social.github, Icon: Github })
   if (social?.linkedin) socials.push({ name: 'LinkedIn', href: social.linkedin, Icon: Linkedin })
   if (social?.instagram) socials.push({ name: 'Instagram', href: social.instagram, Icon: Instagram })
-  if (social?.x) socials.push({ name: 'Twitter', href: social.x, Icon: Twitter })
+  if (social?.x) socials.push({ name: 'X', href: social.x, Icon: Twitter })
   if (email) socials.push({ name: 'Email', href: `mailto:${email}`, Icon: Mail })
 
   return socials

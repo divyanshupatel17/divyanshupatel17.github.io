@@ -1,22 +1,33 @@
+import { MotionConfig } from 'motion/react'
+
 import { ClickSpark } from './components/click-spark'
-import { SiteNav } from './components/site-nav'
-import { SectionHero } from './components/section-hero'
 import { SectionAbout } from './components/section-about'
-import { SectionProjects } from './components/section-projects'
-import { SectionJourney } from './components/section-journey'
 import { SectionContact } from './components/section-contact'
+import { SectionHero } from './components/section-hero'
+import { SectionJourney } from './components/section-journey'
+import { SectionWork } from './components/section-work'
+import { SiteFooter } from './components/site-footer'
+import { SiteNav } from './components/site-nav'
 
 export default function App() {
   return (
-    <ClickSpark sparkColor="#e5322f" sparkSize={12} sparkRadius={26} sparkCount={9} duration={400}>
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#work"
+        className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to work
+      </a>
       <SiteNav />
       <main>
         <SectionHero />
-        <SectionAbout />
-        <SectionProjects />
+        <SectionWork />
         <SectionJourney />
+        <SectionAbout />
         <SectionContact />
       </main>
-    </ClickSpark>
+      <SiteFooter />
+      <ClickSpark />
+    </MotionConfig>
   )
 }
