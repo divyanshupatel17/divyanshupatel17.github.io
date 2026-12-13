@@ -1,9 +1,9 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
-import { cn } from '../lib/utils'
-import { RESUME_URL } from './resume-buttons'
-import { Wordmark } from './wordmark'
+import { cn } from '../../lib/utils'
+import { RESUME_URL } from '../ui/resume-buttons'
+import { Wordmark } from '../ui/wordmark'
 
 const links = [
   { label: 'Work', href: '#work' },

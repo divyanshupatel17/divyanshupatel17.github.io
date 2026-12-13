@@ -1,6 +1,6 @@
 import { ArrowDown } from 'lucide-react'
 
-import { cn } from '../lib/utils'
+import { cn } from '../../lib/utils'
 
 export const RESUME_URL = '/resume.pdf'
 export const RESUME_FILENAME = 'Divyanshu_Patel_Resume.pdf'

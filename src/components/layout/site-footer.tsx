@@ -1,4 +1,4 @@
-import { Wordmark } from './wordmark'
+import { Wordmark } from '../ui/wordmark'
 
 export function SiteFooter() {
   return (

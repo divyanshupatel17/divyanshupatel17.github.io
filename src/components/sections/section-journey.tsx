@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { journey, type JourneyEntry } from '../data/journey'
-import { cn } from '../lib/utils'
-import { Reveal } from './motion-primitives'
+import { journey, type JourneyEntry } from '../../data/journey'
+import { cn } from '../../lib/utils'
+import { Reveal } from '../ui/motion-primitives'
 
 // Years in order of first appearance, entries grouped under them.
 const years = journey.reduce<{ year: string; entries: JourneyEntry[] }[]>((acc, entry) => {

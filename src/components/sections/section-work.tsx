@@ -1,13 +1,14 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { products, research, type Project } from '../data/projects'
-import { cn } from '../lib/utils'
-import { Reveal } from './motion-primitives'
-import { ProjectPreview } from './project-preview'
+import { products, research, type Project } from '../../data/projects'
+import { cn } from '../../lib/utils'
+import { Reveal } from '../ui/motion-primitives'
+import { ProjectPreview } from '../preview/project-preview'
 
 const LINK_LABELS: [keyof Project['links'], string][] = [
   ['website', 'Website'],
   ['app', 'Open app'],
+  ['waitlist', 'Join the waitlist'],
   ['playStore', 'Google Play'],
   ['github', 'Code'],
   ['paper', 'Paper'],
@@ -38,6 +39,7 @@ function Meta({ project }: { project: Project }) {
           Live
         </span>
       )}
+      {project.status === 'Beta' && <span className="text-ink-2">Private beta</span>}
       {project.status === 'Prototype' && <span className="text-ink-2">Prototype</span>}
       {project.status !== 'Research' && <span aria-hidden>/</span>}
       <span>{project.role}</span>
@@ -152,7 +154,7 @@ export function SectionWork() {
         <div className="mt-16 space-y-24 md:mt-20 md:space-y-32">
           <Group
             title="Products"
-            note={`${products.length} live, used by 15K+ people`}
+            note={`${products.filter((p) => p.status === 'Live').length} live, used by 15K+ people`}
             projects={products}
             columns="md:grid-cols-2"
           />

@@ -1,10 +1,10 @@
-import { useSocials } from './icons'
-import { Reveal } from './motion-primitives'
-import { ResumeButtons } from './resume-buttons'
+import { useSocials } from '../ui/icons'
+import { Reveal } from '../ui/motion-primitives'
+import { ResumeButtons } from '../ui/resume-buttons'
 
 const facts = [
   { value: '15K+', label: 'people using my apps' },
-  { value: '5', label: 'products live in production' },
+  { value: '4', label: 'products live in production' },
   { value: 'NVIDIA', label: 'Inception program member, via Postmochi' },
   { value: '20+', label: 'hackathons entered' },
 ]

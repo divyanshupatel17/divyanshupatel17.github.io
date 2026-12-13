@@ -1,7 +1,7 @@
 import { Github, Instagram, Linkedin, Mail, Twitter } from 'lucide-react'
 import type { ComponentType } from 'react'
 
-import { useProfile } from '../hooks/use-profile'
+import { useProfile } from '../../hooks/use-profile'
 
 export type Social = { name: string; href: string; Icon: ComponentType<{ className?: string }> }
 

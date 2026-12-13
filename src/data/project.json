@@ -9,9 +9,9 @@
           "name": "Postmochi",
           "year": "2026",
           "role": "Founder and CTO",
-          "status": "Live",
+          "status": "Beta",
           "shortDesc": "Social publishing for brands. Plan a month of posts, make more with an AI studio, and schedule everything to eight networks from one place. Paid plans run on Dodo Payments.",
-          "highlight": "A member of the NVIDIA Inception program",
+          "highlight": "A member of the NVIDIA Inception program, selected for Google for Startups START",
           "techStack": [
             "TypeScript",
             "React 19",
@@ -25,7 +25,7 @@
           ],
           "links": {
             "website": "https://postmochi.com/",
-            "app": "https://app.postmochi.com/"
+            "waitlist": "https://app.postmochi.com/waitlist"
           },
           "preview": {
             "kind": "site",

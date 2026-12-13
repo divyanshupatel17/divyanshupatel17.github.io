@@ -17,12 +17,16 @@ via GitHub Pages at `divyanshupatel.com`. No backend.
 ## Repository layout
 
 ```
-src/                              # React components, pages, styles
+src/components/sections/          # page sections (hero, work, journey, about, contact)
+src/components/layout/            # site nav and footer
+src/components/preview/           # project preview frame, viz diagrams, 3D laptop
+src/components/ui/                # small shared pieces (icons, reveal, buttons, wordmark)
+src/data/                         # projects, journey, profile JSON
+src/hooks/  src/lib/              # hooks and helpers
 public/                           # static assets copied as-is
 index.html                        # Vite entry HTML
 CNAME                              # GitHub Pages custom domain
-design/mockups/                   # wireframes, layout comps, Figma exports
-design/assets/                    # source logos, icons, photos, illustrations
+design/assets/                    # source photo for the portrait
 docs/                             # permanent documentation, see index below
 .local/                           # untracked, never committed
 ```

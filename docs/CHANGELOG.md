@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+### Changed (2026-12-13)
+- Postmochi shown as a private beta: status reads "Private beta", the app link is now Join the
+  waitlist (app.postmochi.com/waitlist), and it no longer counts toward the live products (4).
+- Journey: removed the upcoming 2027 graduation, added Google for Startups START, and the
+  Postmochi launch entry now reads as the private beta opening. Postmochi's highlight mentions START.
+- Postmochi app icon on the laptop replaced with the new gradient brand icon.
+- X link is now x.com/divyanshu_me.
+- `src/components/` split into `sections/`, `layout/`, `preview/` and `ui/`. Removed leftovers
+  from the old design: the moon model, example video, old mockups, an unused avatar crop and a
+  duplicate resume PDF.
+
 ### Changed (redesign, 2026-12)
 - Whole site redesigned as a light editorial page: Schibsted Grotesk and JetBrains Mono, paper
   and ink with one red accent. Removed the ASCII portrait, click sparks, glass nav, border glow

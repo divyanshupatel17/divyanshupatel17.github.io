@@ -31,11 +31,12 @@ designed and built one at a time.
 
 | Path | Contents |
 |---|---|
-| `src/` | React components, pages, styles |
+| `src/components/` | `sections/` (page sections), `layout/` (nav, footer), `preview/` (project previews, 3D laptop), `ui/` (small shared pieces) |
+| `src/data/` | Projects, journey and profile data |
+| `src/hooks/`, `src/lib/` | Hooks and helpers |
 | `public/` | Static assets copied as-is, including `CNAME` |
 | `index.html` | Vite entry HTML |
-| `design/mockups/` | Wireframes, layout comps, Figma exports |
-| `design/assets/` | Source logos, icons, photos, illustrations |
+| `design/assets/` | Source photo for the portrait |
 | `docs/` | Permanent documentation — see Documentation below |
 | `.local/` | Untracked scratch — gitignored, never committed |
 

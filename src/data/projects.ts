@@ -3,6 +3,7 @@ import raw from './project.json'
 export type ProjectLinks = {
   website?: string
   app?: string
+  waitlist?: string
   github?: string
   playStore?: string
   paper?: string
@@ -19,7 +20,7 @@ export type Project = {
   name: string
   year?: string
   role: string
-  status: 'Live' | 'Research' | 'Prototype'
+  status: 'Live' | 'Beta' | 'Research' | 'Prototype'
   shortDesc: string
   highlight?: string
   badge?: { src: string; alt: string }

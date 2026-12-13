@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import type { VizName } from '../data/projects'
+import type { VizName } from '../../data/projects'
 
 // Shared palette for the research diagrams, tuned for the dark preview screen.
 const LINE = 'rgba(255,255,255,0.16)'

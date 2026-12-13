@@ -13,20 +13,19 @@ export type JourneyEntry = {
 
 export const journey: JourneyEntry[] = [
   {
-    year: '2027',
-    when: 'May',
-    title: 'Graduating',
-    place: 'VIT Chennai',
-    body: 'Finishing the B.Tech and looking for software engineering, machine learning and full stack roles.',
-    upcoming: true,
+    year: '2026',
+    when: 'Dec',
+    title: 'Selected for Google for Startups START',
+    place: 'Postmochi',
+    body: 'Postmochi was selected for START, the Google for Startups program for early stage founders.',
   },
   {
     year: '2026',
     when: 'Dec',
-    title: 'Postmochi goes live',
+    title: 'Postmochi opens its private beta',
     place: 'app.postmochi.com',
-    body: 'The app, API and website shipped to production with a separate beta environment. Developer reviews passed with Meta, TikTok, YouTube and Pinterest.',
-    link: { label: 'postmochi.com', href: 'https://postmochi.com/' },
+    body: 'The app, API and website shipped for a private beta with a waitlist. Developer reviews passed with Meta, TikTok, YouTube and Pinterest.',
+    link: { label: 'Join the waitlist', href: 'https://app.postmochi.com/waitlist' },
   },
   {
     year: '2026',

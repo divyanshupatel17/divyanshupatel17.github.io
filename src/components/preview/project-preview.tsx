@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-import type { ProjectPreview as Preview } from '../data/projects'
-import { cn } from '../lib/utils'
+import type { ProjectPreview as Preview } from '../../data/projects'
+import { cn } from '../../lib/utils'
 import { Laptop3D } from './laptop-3d'
 import { ProjectViz } from './project-viz'
 

@@ -1,13 +1,13 @@
 import { MotionConfig } from 'motion/react'
 
-import { ClickSpark } from './components/click-spark'
-import { SectionAbout } from './components/section-about'
-import { SectionContact } from './components/section-contact'
-import { SectionHero } from './components/section-hero'
-import { SectionJourney } from './components/section-journey'
-import { SectionWork } from './components/section-work'
-import { SiteFooter } from './components/site-footer'
-import { SiteNav } from './components/site-nav'
+import { ClickSpark } from './components/ui/click-spark'
+import { SectionAbout } from './components/sections/section-about'
+import { SectionContact } from './components/sections/section-contact'
+import { SectionHero } from './components/sections/section-hero'
+import { SectionJourney } from './components/sections/section-journey'
+import { SectionWork } from './components/sections/section-work'
+import { SiteFooter } from './components/layout/site-footer'
+import { SiteNav } from './components/layout/site-nav'
 
 export default function App() {
   return (

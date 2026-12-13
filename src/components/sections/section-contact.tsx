@@ -1,10 +1,10 @@
 import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 
-import { useProfile } from '../hooks/use-profile'
-import { useSocials } from './icons'
-import { Reveal } from './motion-primitives'
-import { ResumeButtons } from './resume-buttons'
+import { useProfile } from '../../hooks/use-profile'
+import { useSocials } from '../ui/icons'
+import { Reveal } from '../ui/motion-primitives'
+import { ResumeButtons } from '../ui/resume-buttons'
 
 export function SectionContact() {
   const profile = useProfile()

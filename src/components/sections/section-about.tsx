@@ -1,4 +1,4 @@
-import { Reveal } from './motion-primitives'
+import { Reveal } from '../ui/motion-primitives'
 
 // Mirrors the Technical Skills block of public/resume.pdf.
 const skills = [
