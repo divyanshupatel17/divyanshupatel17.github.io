@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "divyanshupatel-website",
+  "account_id": "fe7b2cb24554d71440e221a5975cd802",
+  "compatibility_date": "2026-12-01",
+  // Runs first: www redirect, /x drops, /api, /admin and /mcp. Everything else is the static Vite build.
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "divyanshupatel-drops",
+      "database_id": "b3f95005-215f-417c-a0bf-b648420c15b5",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "divyanshupatel-drops" }],
+  // Secrets (wrangler secret put): SIGNING_SECRET, OWNER_TOKEN, BOT_TOKEN.
+  // ACCESS_TEAM and ACCESS_AUD come from the Cloudflare Access app that protects /admin; empty keeps admin locked.
+  "vars": {
+    "HANDLE": "divyanshu_me",
+    "ACCESS_TEAM": "",
+    "ACCESS_AUD": ""
+  },
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "divyanshupatel.com", "custom_domain": true },
+    { "pattern": "www.divyanshupatel.com", "custom_domain": true }
+  ]
+}

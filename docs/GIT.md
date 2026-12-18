@@ -12,7 +12,7 @@
 
 ## Branches
 
-- `main` — always deployable; GitHub Pages builds from it.
+- `main` — always deployable; Cloudflare deploys it (`npm run deploy`, or Workers Builds on push).
 - Feature branches: `feat/<short-name>`, `fix/<short-name>`.
 
 ## PRs

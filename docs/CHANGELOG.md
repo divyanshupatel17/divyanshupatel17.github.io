@@ -4,6 +4,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+### Added (2026-12-16)
+- Drops at `/x`: gated free files or links (paste + follow, follow, paste, reply, quote, open),
+  private R2 files with signed downloads, D1 stats, `/admin` behind Cloudflare Access and an MCP
+  server at `/mcp` for Claude and Grok Bot (bot token: full autopilot except permanent delete,
+  max 5 publishes per 24 hours). Source tracking: `?s=`/UTM, referrer, in-app browser, visit id.
+
+### Changed (2026-12-16)
+- Hosting moves to Cloudflare: `wrangler.jsonc` and `worker.ts` serve `dist/` from the Worker
+  `divyanshupatel-website` (www redirects to the apex). `npm run deploy` builds and deploys.
+
+### Removed (2026-12-16)
+- GitHub Pages hosting: `public/CNAME` and `.github/workflows/deploy.yml`.
+
 ### Changed (2026-12-13)
 - Postmochi shown as a private beta: status reads "Private beta", the app link is now Join the
   waitlist (app.postmochi.com/waitlist), and it no longer counts toward the live products (4).

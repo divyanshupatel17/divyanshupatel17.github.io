@@ -1,6 +1,6 @@
 # Architecture
 
-Static portfolio site — React + Vite build, deployed as static output to GitHub Pages.
+Static portfolio site — React + Vite build, served as static assets by a Cloudflare Worker.
 
 ## Structure
 
@@ -63,7 +63,7 @@ Static portfolio site — React + Vite build, deployed as static output to GitHu
 - `src/data/journey.ts` — Journey entries, sourced from `public/resume.pdf` and launch dates.
 - `src/hooks/use-profile.ts` — fetches `profile.json` from `divyanshupatel17/divyanshu-profile`
   at runtime, falling back to the bundled `src/data/profile.json`.
-- `public/` — copied verbatim into `dist/`: `CNAME`, `portrait.webp`, `portrait.jpg` (Open
+- `public/` — copied verbatim into `dist/`: `portrait.webp`, `portrait.jpg` (Open
   Graph image), `previews/`, `resume.pdf`, icons. `resume.pdf` is the only copy of
   the resume; replace it in place.
 
@@ -102,8 +102,13 @@ journey data are bundled.
 
 ## Hosting
 
-GitHub Pages serves the built `dist/` output. `CNAME` (in `public/`) points the custom
-domain `divyanshupatel.com` at the Pages deployment.
+Cloudflare Worker `divyanshupatel-website` (paid account) serves `dist/` as static assets.
+`worker/index.ts` runs first: it sends `www.` to the apex, handles the drop routes below, and passes everything else to the assets.
+Deploy with `npm run deploy`. Preview: `https://divyanshupatel-website.itzdivyanshupatel.workers.dev`.
+
+The domain's DNS lives in the same Cloudflare account; `routes` in `wrangler.jsonc` attach
+`divyanshupatel.com` and `www.divyanshupatel.com` to the Worker as custom domains.
+The workers.dev preview address stays on for testing.
 
 ## Branches
 
@@ -111,3 +116,22 @@ domain `divyanshupatel.com` at the Pages deployment.
 - `legacy-design` — the previous in-progress redesign pass, kept intact for reference.
 - `yellow` — an earlier design pass (Clarvos derived, five sections, yellow and black), kept
   intact for reference.
+
+## Drops (`/x`)
+
+Free resources behind a short gate, served by the same Worker (`worker/`).
+
+| Path | What |
+|---|---|
+| `/x`, `/x/<code>` | List of live drops; one drop page (gate, then download). Server-rendered, CSP with nonce |
+| `/api/x/<code>/event`, `/unlock` | Logs `paste_invalid`/`follow_click`; unlock checks the gate and returns a signed 10-minute file link (or the drop's link). Reply/quote gates greet the visitor by first name from X oEmbed |
+| `/api/x/<code>/file` | Streams the file from R2 when the signature is valid |
+| `/api/upload/<code>` | `PUT` with a signed 15-minute link from admin or MCP; 100 MB max; allowlisted extensions |
+| `/admin`, `/api/admin/*` | Admin UI and API. Sign in at `/admin` with `OWNER_TOKEN` (signed `__Host-` cookie, 30 days, bound to the token), or a Cloudflare Access JWT if `ACCESS_TEAM`/`ACCESS_AUD` are set. Mutations need the `x-drops: 1` header |
+| `/mcp`, `/mcp/<token>` | MCP (JSON-RPC over HTTP). `OWNER_TOKEN` = all tools; `BOT_TOKEN` = all but `delete_drop`, max 5 publishes per 24 h (`published_by`, `migrations/0003`) |
+
+Storage: D1 `divyanshupatel-drops` (`drops`, `events`; schema in `migrations/`), R2 `divyanshupatel-drops`
+(`<code>/<file>`). Secrets: `SIGNING_SECRET`, `OWNER_TOKEN`, `BOT_TOKEN` (`wrangler secret put`).
+Events store no IPs: type, pasted post id and author, country, phone/desktop, and attribution
+(`migrations/0002`): anonymous visit id, channel, `?s=`/utm source, medium, campaign, referrer host,
+in-app browser. The page echoes attribution on later events; the server re-cleans it.

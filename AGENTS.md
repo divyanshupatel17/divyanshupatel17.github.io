@@ -12,7 +12,7 @@ has drifted from them.
 ## What this is
 
 Personal portfolio / landing site for Divyanshu Patel, built as a static React site and served
-via GitHub Pages at `divyanshupatel.com`. No backend.
+on Cloudflare (Worker `divyanshupatel-website` with static assets) at `divyanshupatel.com`.
 
 ## Repository layout
 
@@ -25,15 +25,15 @@ src/data/                         # projects, journey, profile JSON
 src/hooks/  src/lib/              # hooks and helpers
 public/                           # static assets copied as-is
 index.html                        # Vite entry HTML
-CNAME                              # GitHub Pages custom domain
+worker/                           # Cloudflare Worker: www redirect, /x drops, /admin, /mcp, then static assets
+migrations/                       # D1 schema for drops (wrangler d1 migrations apply --remote)
+wrangler.jsonc                    # Worker config: assets, D1, R2, vars, routes
 design/assets/                    # source photo for the portrait
 docs/                             # permanent documentation, see index below
 .local/                           # untracked, never committed
 ```
 
-Build: React + Vite, output as a static bundle (`dist/`) deployed to GitHub Pages. `CNAME` must
-be copied into `dist/` on every build (via `public/CNAME` or a deploy step) or the custom domain
-breaks.
+Build: React + Vite, output as a static bundle (`dist/`) deployed by `npm run deploy` (Wrangler) to Cloudflare.
 
 ## Docs index
 
@@ -80,10 +80,11 @@ breaks.
 
 ## Project-specific rules
 
-- `CNAME` must always contain exactly `divyanshupatel.com` — GitHub Pages disables the custom
-  domain if this file is removed or malformed, and it must survive every production build (place
-  it in `public/` so the bundler copies it into `dist/`).
-- This site is static output only — no server, no API routes, no client-side data fetching to a
+- Server routes live in `worker/` only, never in the React bundle: `/x` drops, `/api/x`, `/api/upload`,
+  `/admin` + `/api/admin` (owner-key session cookie or Cloudflare Access, fails closed) and `/mcp` (bearer tokens; the bot token
+  has full drop control except permanent delete, max 5 publishes per 24 h). Secrets are Wrangler secrets, never in the repo.
+- Drop files are private in R2 and only leave through signed, expiring links.
+- Apart from the Worker, the site is static output only — no client-side data fetching to a
   backend that doesn't exist yet.
 
 ## Naming conventions
@@ -94,10 +95,10 @@ breaks.
 
 ## Things you must never change automatically
 
-1. **`CNAME`.** Changing, removing, or losing it during a build breaks the custom domain in
-   GitHub Pages settings.
-2. **The build output path/deploy workflow**, once set up — a wrong `base` path in Vite config
-   silently breaks all asset links on GitHub Pages.
+1. **`wrangler.jsonc` `name`, `account_id` and `routes`.** Renaming the Worker or dropping a route
+   takes `divyanshupatel.com` offline.
+2. **Vite `base` and `assets.directory`.** The site is served from the root `/` out of `dist/`;
+   changing either silently breaks every asset link.
 
 ## Repository workflow
 
